@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Drei Trading-Rechner | Jay Medrow</title>
+<meta name="description" content="Dollar-Bond im Euro-Konto, Trefferquote und Anzahl Spreads: drei Rechner von Jay Medrow.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://markets.jaymedrow.com/rechner/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23071A2F'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='16' fill='%23E0B85A'%3EJM%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Drei Trading-Rechner"><meta property="og:description" content="Dollar-Bond im Euro-Konto, Trefferquote, Anzahl Spreads."><meta property="og:url" content="https://markets.jaymedrow.com/rechner/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#2b2d31;--mute:#5f6268;--line:#d9d4cb;--field:#f6f3ee;--band:#071A2F;--berry:#12406e;--rosa:#e4ecf5;--green:#2e6b4f;--gold:#8f6212;--bar:#c4beb3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#071A2F;--ink:#F4F1EA;--mute:#AEB7C2;--line:#1D3753;--field:#0F2D50;--band:#0B2341;--berry:#E0B85A;--rosa:#1D3753;--green:#7ecba6;--gold:#e0b45c;--bar:#4d6580}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#071A2F;--ink:#F4F1EA;--mute:#AEB7C2;--line:#1D3753;--field:#0F2D50;--band:#0B2341;--berry:#E0B85A;--rosa:#1D3753;--green:#7ecba6;--gold:#e0b45c;--bar:#4d6580}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+header,section,footer{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+header>*,section>*,footer>*{max-width:1120px;margin-inline:auto}
+header{background:var(--band);color:#fff;border-bottom:3px solid #C89B3C}
+.marke{font-size:13px!important;letter-spacing:2px;font-weight:700;color:#E0B85A;margin-block:0 14px!important}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin-block:0 10px}
+header p{margin-block:0 20px;font-size:18px}
+nav{display:flex;flex-wrap:wrap;gap:10px}
+nav a{flex:1 1 200px;color:#fff;border:1.5px solid #ffffff8c;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:700;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:#ffffff1f}
+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(27px,4.4vw,36px);line-height:1.1;margin-block:0 6px}
+.sub{color:var(--mute);margin-block:0 22px;font-size:18px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+label{display:block;font-weight:700;font-size:15px;line-height:1.3}
+label small,.note,.hint{font-weight:400;color:var(--mute);font-size:14px;line-height:1.4}
+.wide{grid-column:1/-1}
+input[type=text],select{display:block;width:100%;margin-top:5px;min-height:46px;padding:8px 12px;font-family:inherit;font-weight:700;font-size:18px;line-height:1.2;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:8px}
+input[aria-invalid=true]{border-color:var(--berry);background:var(--rosa)}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--berry)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;margin:0;padding:0}
+.seg label{display:grid;place-items:center;min-height:46px;cursor:pointer;font-size:17px;background:var(--field);position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--band);color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:-3px}
+button{font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;color:var(--berry);background:none;border:1.5px solid currentColor;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer;justify-self:start}
+.big{font-size:clamp(40px,8vw,64px);font-weight:700;line-height:1;color:var(--berry);margin:0 0 6px}
+.say{font-size:19px;line-height:1.4;margin:0 0 18px}
+.good{color:var(--green)}.mid{color:var(--gold)}
+dl{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:0 0 20px}
+dt,dd{padding:8px 0;border-top:1px solid var(--line);margin:0}
+dd{padding-left:16px;font-weight:700;text-align:right;white-space:nowrap}
+h3{font-size:19px;line-height:1.25;margin:0 0 8px}
+svg{display:block;width:100%;height:230px;font:14px Calibri,Carlito,sans-serif}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5em;gap:10px;align-items:center;margin:6px 0}
+.row i{display:block;height:20px;border-radius:3px;background:var(--bar)}
+.row b{text-align:right;white-space:nowrap}
+.block{margin-top:26px}
+.what{background:var(--field);border-radius:10px;padding:16px 18px;margin-top:26px}
+.what p{margin:6px 0 0;font-size:19px}
+.track{position:relative;height:34px;border-radius:6px;background:var(--field);border:1px solid var(--line);margin:34px 0 34px}
+.track i{position:absolute;inset-block:0;border-radius:4px;background:var(--bar)}
+.track u{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+.track u.me{background:var(--berry)}
+.track span{position:absolute;font-size:14px;font-weight:700;white-space:nowrap;line-height:1}
+.track .up{top:-26px}.track .dn{bottom:-26px}
+.budget{display:flex;gap:3px;height:52px;border:1.5px solid var(--ink);border-radius:8px;padding:3px;overflow:hidden}
+.budget i{background:var(--berry);border-radius:4px;flex:none}
+.budget i.old{background:var(--bar)}
+.note{margin-block:22px 0;padding-right:max(0px,calc(100% - 76ch))}
+footer{background:var(--band);color:#fff;font-size:18px}
+footer p{margin-block:0}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,7.4em) minmax(0,1fr) 4.4em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <p class="marke">JAY MEDROW, THE GLOBAL INCOME INVESTOR</p>
+  <h1>Drei Rechner für Deine Trades</h1>
+  <p>Die Felder zeigen Beispiele. Trag Deine eigenen Zahlen ein, das Ergebnis ändert sich sofort.</p>
+  <nav aria-label="Rechner">
+    <a href="#bond">Dollar-Bond im Euro-Konto</a>
+    <a href="#quote">Trefferquote</a>
+    <a href="#spreads">Anzahl Spreads</a>
+  </nav>
+</header>
+
+<section id="bond">
+  <h2>Dollar-Bond im Euro-Konto</h2>
+  <p class="sub">Wie weit darf der Euro in einem Jahr steigen, bis Dein Zins weg ist?</p>
+  <div class="two">
+    <div class="in" id="in-bond">
+      <label for="betrag">Betrag in €<input type="text" inputmode="decimal" id="betrag" value="10.000" data-k="amount"></label>
+      <label for="laufzeit">Laufzeit<select id="laufzeit"><option value="1">1Y T-Bill</option><option value="2" selected>2Y Note</option><option value="3">3Y Note</option><option value="5">5Y Note</option><option value="7">7Y Note</option><option value="10">10Y Note</option><option value="30">30Y Bond</option></select></label>
+      <label for="rendite">Rendite in % <small id="rend-h"></small><input type="text" inputmode="decimal" id="rendite" value="4,85"></label>
+      <label for="kurs">EUR/USD heute<input type="text" inputmode="decimal" id="kurs" value="1,0709"></label>
+      <label for="bund" class="wide">Zum Vergleich: Zins in Euro für ein Jahr, in %<input type="text" inputmode="decimal" id="bund" value="3,07"></label>
+      <p class="hint wide" style="margin:0">Renditen und EUR/USD vom 24.12.2026. 3,07 % zahlt der Bund für ein Jahr. Alles lässt sich überschreiben.</p>
+      <button type="button" data-reset="in-bond">Zurück zum Beispiel</button>
+    </div>
+    <div>
+      <p class="big" id="be">–</p>
+      <p class="say" id="be-say"></p>
+      <dl>
+        <dt>Zins nach einem Jahr</dt><dd id="zins">–</dd>
+        <dt id="vgl-t">Besser als der Euro-Zins, wenn EUR/USD in einem Jahr darunter steht</dt><dd id="vgl">–</dd>
+      </dl>
+      <h3 id="jahre-t"></h3>
+      <svg id="jahre" role="img" aria-labelledby="jahre-t"></svg>
+      <p class="hint" style="margin:4px 0 0">Veränderung von EUR/USD je Kalenderjahr, 2000 bis 2026 (Stand 24.12.).</p>
+    </div>
+  </div>
+  <div class="two block">
+    <div>
+      <h3>Zinspolster</h3>
+      <p style="margin:0 0 10px" id="pol-say"></p>
+      <div id="pol"></div>
+    </div>
+    <div class="what" style="margin-top:0">
+      <h3>Was wäre in einem Jahr, wenn …</h3>
+      <label for="euro">… der Euro sich so bewegt: <span id="euro-v"></span><input type="range" id="euro" min="-20" max="20" step="1" value="8"></label>
+      <label for="zinsbew">… und die Rendite sich so bewegt: <span id="zinsbew-v"></span><input type="range" id="zinsbew" min="-200" max="400" step="25" value="0"></label>
+      <p id="wenn" aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="note">Rechnung: vor Steuern und Gebühren, Kauf zu 100, Verkauf nach einem Jahr, Zins nach sechs Monaten neu angelegt. T-Bill: Kauf unter 100, Rückzahlung zu 100, der Zins ist der Unterschied. Das Zinspolster rechnet nur mit dem Kupon. Normales Jahr: Schnitt der Renditebewegung 2000 bis 2026, Anstieg und Rückgang zählen gleich (30Y ohne 2002 bis 2006).</p>
+</section>
+
+<section id="quote">
+  <h2>Trefferquote</h2>
+  <p class="sub">Reicht Deine Quote, oder kann es noch Zufall sein?</p>
+  <div class="two">
+    <div class="in" id="in-quote">
+      <label for="gewinner">Gewinn-Trades<input type="text" inputmode="numeric" id="gewinner" value="20" data-k="int"></label>
+      <label for="verlierer">Verlust-Trades<input type="text" inputmode="numeric" id="verlierer" value="20" data-k="int"></label>
+      <label for="plus">Ø Gewinn<input type="text" inputmode="decimal" id="plus" value="150" data-k="amount"></label>
+      <label for="minus">Ø Verlust<input type="text" inputmode="decimal" id="minus" value="100" data-k="amount"></label>
+      <label for="kosten" class="wide">Kosten je Trade <small>(nur was in Ø Gewinn und Ø Verlust noch fehlt, meist die Kommission)</small><input type="text" inputmode="decimal" id="kosten" value="0" data-k="amount"></label>
+      <p class="hint wide" style="margin:0">Ø Gewinn und Ø Verlust in derselben Währung eintragen, den Verlust ohne Minus. 150 zu 100 ist ein CRV von 1,5.</p>
+      <button type="button" data-reset="in-quote">Zurück zum Beispiel</button>
+    </div>
+    <div>
+      <p class="big" id="q-big">–</p>
+      <p class="say" id="q-say"></p>
+      <div class="track" id="q-track" role="img" aria-label="Spanne der Trefferquote"></div>
+      <dl>
+        <dt>Deine Quote</dt><dd id="q-me">–</dd>
+        <dt>Breakeven-Quote</dt><dd id="q-need">–</dd>
+        <dt>Zufallsspanne (95 %)</dt><dd id="q-span">–</dd>
+        <dt>Ergebnis je Trade im Schnitt</dt><dd id="q-avg">–</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="note">Zufallsspanne: So berechnet enthält die Spanne in 95 von 100 Fällen die wahre Quote (Konfidenzintervall nach Wilson). Das gilt, wenn alle Trades aus derselben Strategie stammen und nicht voneinander abhängen. Fünf gleichzeitige Dollar-Shorts zählen eher wie ein Trade. Geprüft wird nur die Quote: Ein einzelner großer Verlust hebt den Ø Verlust und damit auch die nötige Quote. Verkaufst Du Prämie und hattest noch keinen Totalverlust, trag ihn als Ø Verlust ein. Die Grenze von 30 Trades ist eine Faustregel.</p>
+</section>
+
+<section id="spreads">
+  <h2>Anzahl Spreads</h2>
+  <p class="sub">Wie viele Spreads passen hinein, wenn der Totalverlust höchstens <span id="regel-v">2</span> % des Kontos kosten darf?</p>
+  <div class="two">
+    <div class="in" id="in-spreads">
+      <fieldset class="seg wide"><legend style="position:absolute;left:-9999px">Art des Spreads</legend>
+        <label for="art-c"><input type="radio" name="art" id="art-c" value="c" checked>Credit Spread</label>
+        <label for="art-d"><input type="radio" name="art" id="art-d" value="d">Debit Spread</label>
+      </fieldset>
+      <label for="konto">Kontowert in $<input type="text" inputmode="decimal" id="konto" value="100.000" data-k="amount"></label>
+      <label for="regel">Höchstens in %<input type="text" inputmode="decimal" id="regel" value="2"></label>
+      <label for="breite">Strike-Abstand in $<input type="text" inputmode="decimal" id="breite" value="10"></label>
+      <label for="preis"><span id="preis-l">Credit in $</span><input type="text" inputmode="decimal" id="preis" value="0,58"></label>
+      <label for="offen" class="wide">Schon offene Spreads in diesem Trade <small>(Anzahl, alle Konten zusammen)</small><input type="text" inputmode="numeric" id="offen" value="0" data-k="int"></label>
+      <p class="hint wide" style="margin:0" id="preis-h"></p>
+      <button type="button" data-reset="in-spreads">Zurück zum Beispiel</button>
+    </div>
+    <div>
+      <p class="big" id="s-big">–</p>
+      <p class="say" id="s-say"></p>
+      <h3 id="s-bt"></h3>
+      <div class="budget" id="s-bud" aria-hidden="true"></div>
+      <dl style="margin-top:20px">
+        <dt>Totalverlust je Spread</dt><dd id="s-risk">–</dd>
+        <dt>Größter Gewinn je Spread</dt><dd id="s-win">–</dd>
+        <dt>Breakeven-Quote</dt><dd id="s-need">–</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="note">Rechnung: 100 Aktien je Kontrakt, ohne Gebühren. Die Breakeven-Quote gilt, wenn jeder Spread entweder voll gewinnt oder voll verliert. Der Totalverlust gilt, solange beide Legs zusammenbleiben: Endet der Kurs am Verfall zwischen den Strikes, wird nur das Short Leg angedient, und der Verlust kann größer werden. Liegt derselbe Trade in zwei Konten, ist er ein Trade: Das Budget gilt für ein Konto, die Spreads aus beiden zählen zusammen. Offene Spreads zählen mit demselben Totalverlust wie der neue.</p>
+</section>
+
+<footer><p>Invest smart, live free. Jay</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), M='\u2212';
+const f=(x,d=0)=>(x<0&&+x.toFixed(d)!==0?M:'')+Math.abs(x).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const vz=(x,d=0)=>(+x.toFixed(d)>0?'+':'')+f(x,d);
+const geld=(x,z='€',d=0)=>(x<0&&+x.toFixed(d)!==0?M:'')+z+f(Math.abs(x),d);
+const JAHR=[-6.77,-5.19,17.8,20.14,7.47,-12.53,11.44,10.65,-4.68,2.97,-7.42,-2.23,1.64,4.5,-12.18,-10.26,-2.83,13.93,-4.71,-2,8.93,-7.46,-5.48,3.4,-6.43,13.38,-8.75];
+const REND={1:'4,77',2:'4,85',3:'4,85',5:'4,86',7:'4,93',10:'5,04',30:'5,43'};
+const NORMAL={2:90,3:88,5:82,7:77,10:71,30:69};
+
+/* Zahl lesen: Komma ist Dezimalzeichen. Punkte sind bei Betraegen Tausenderpunkte, bei Kursen und Prozenten Dezimalpunkte. */
+function lies(id,min,max){
+  const e=$(id),k=e.dataset.k; let s=e.value.replace(/[\s€$%]/g,'');
+  if(s.includes(',')) s=s.replace(/\./g,'').replace(',','.');
+  else if(k&&/^\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,'');
+  const x=/^\d*\.?\d+$|^\d+\.$/.test(s)?parseFloat(s):NaN;
+  const ok=x>=min&&x<=max&&(k!=='int'||Number.isInteger(x));
+  e.setAttribute('aria-invalid',ok?'false':'true'); return ok?x:NaN;
+}
+const alle=(...a)=>a.every(Number.isFinite);
+const leer=(big,say,...rest)=>{$(big).textContent='–';$(big).className='big';$(say).textContent='Bitte das rot markierte Feld prüfen.';rest.forEach(i=>$(i).textContent='–')};
+
+/* Rechenkern, auch fuer die Nachpruefung */
+const bondKurs=(c,y,n)=>{let s=0;const k=Math.round(n*2);for(let i=1;i<=k;i++)s+=c/2/(1+y/200)**i;return s+100/(1+y/200)**k};
+const zinsJahr=(y,n)=>n===1?y/100:(1+y/200)**2-1;
+const polster=(c,n)=>{let a=c,b=c+60;for(let i=0;i<80;i++){const m=(a+b)/2;if(bondKurs(c,m,n-1)+c>100)a=m;else b=m}return(a-c)*100};
+const wilson=(k,n,z=1.96)=>{const p=k/n,d=1+z*z/n,c=(p+z*z/2/n)/d,h=z*Math.sqrt(p*(1-p)/n+z*z/4/n/n)/d;return[Math.max(0,c-h),Math.min(1,c+h)]};
+const abTrades=(p,need,n)=>{for(let m=n;m<=100000;m=m<2000?m+1:Math.ceil(m*1.01))if(p>need?wilson(p*m,m)[0]>need:wilson(p*m,m)[1]<need)return m;return 0};
+window.RECHNER={bondKurs,zinsJahr,polster,wilson,abTrades};
+
+function bond(){
+  const n=+$('laufzeit').value,E=lies('betrag',1,1e9),y=lies('rendite',.01,20),k=lies('kurs',.3,3),b=lies('bund',0,20);
+  const m=+$('euro').value,dy=+$('zinsbew').value; $('zinsbew').disabled=n===1;
+  $('euro-v').textContent=vz(m)+' %'; $('zinsbew-v').textContent=n===1?'zählt hier nicht':vz(dy)+' bp';
+  if(!alle(E,y,k,b)){leer('be','be-say','zins','vgl');$('jahre-t').textContent='';$('jahre').innerHTML='';$('pol').innerHTML='';$('pol-say').textContent='';$('wenn').textContent='';return}
+  const z=zinsJahr(y,n),usd=E*k,be=k*(1+z),anz=JAHR.filter(v=>v>z*100).length,vg=k*(1+z)/(1+b/100),vp=(vg/k-1)*100;
+  $('be').textContent=f(be,4);
+  $('rend-h').textContent=n===1?'(nicht Discount Rate)':'';
+  $('be-say').textContent=`Breakeven in EUR/USD${n===1?'':' bei unveränderter Rendite'}. Steigt der Euro in einem Jahr um ${f(z*100,1)} %, ist der ganze Zins weg.`;
+  $('zins').textContent=geld(usd*z,'$');
+  $('vgl-t').textContent=`Besser als ${f(b,2)} % in Euro, wenn EUR/USD in einem Jahr darunter steht`;
+  $('vgl').textContent=`${f(vg,4)} (${vz(vp,1)} %)`;
+  $('jahre-t').textContent=`In ${anz===0?'keinem':anz} von 27 Jahren stieg der Euro um mehr als ${f(z*100,1)} %`;
+  zeichne(z*100);
+  if(n===1){$('pol-say').textContent='Der T-Bill läuft nach einem Jahr aus und wird zu 100 zurückgezahlt. Ein Kursrisiko aus steigenden Renditen hast Du dann nicht.';$('pol').innerHTML=''}
+  else{
+    const p=polster(y,n),j=NORMAL[n],mx=Math.max(p,j);
+    $('pol-say').textContent='So weit darf die Rendite in einem Jahr steigen, bis der Kursverlust so groß ist wie Dein Kupon. Gerechnet in Dollar, ohne Wechselkurs.';
+    $('pol').innerHTML=`<div class="row"><span>Dein Polster</span><i style="width:${p/mx*100}%;background:var(--${p>1.1*j?'green':p>.95*j?'gold':'berry'})"></i><b>${f(p)} bp</b></div><div class="row"><span>Normales Jahr</span><i style="width:${j/mx*100}%"></i><b>${j} bp</b></div>`;
+  }
+  const kurs1=n===1?100:bondKurs(y,Math.max(.01,y+dy/100),n-1),fx=k*(1+m/100),eur=usd*(kurs1/100+z)/fx,g=eur-E;
+  $('wenn').innerHTML=`EUR/USD steht bei ${f(fx,4)}. Aus ${geld(E)} werden <strong>${geld(eur)}</strong>, das ${g<0?'ist ein Verlust':'ist ein Gewinn'} von <strong class="${g<0?'':'good'}"${g<0?' style="color:var(--berry)"':''}>${geld(Math.abs(g))}</strong>.`;
+}
+function zeichne(be){
+  const s=$('jahre'),W=s.clientWidth||320,H=230,r=74,l=2,t=14,u=26,hi=Math.max(24,be+3),lo=-16,bw=(W-l-r)/27,Y=v=>t+(hi-v)/(hi-lo)*(H-t-u);
+  let o='';
+  JAHR.forEach((v,i)=>{const a=Y(Math.max(v,0)),h=Math.max(1,Math.abs(Y(v)-Y(0)));o+=`<rect x="${(l+i*bw+bw*.14).toFixed(1)}" y="${a.toFixed(1)}" width="${(bw*.72).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="var(--${v>be?'berry':'bar'})"><title>${2000+i}: ${vz(v,1)} %</title></rect>`;
+    if(i%(bw<14?10:5)===0)o+=`<text x="${(l+i*bw+bw/2).toFixed(1)}" y="${H-6}" text-anchor="${i?'middle':'start'}" fill="var(--mute)">${2000+i}</text>`});
+  o+=`<path d="M${l} ${Y(0)}H${W-r}" stroke="var(--ink)" fill="none"/><path d="M${l} ${Y(be)}H${W-r+4}" stroke="var(--berry)" stroke-width="2" stroke-dasharray="6 4" fill="none"/><text x="${W-r+9}" y="${Y(be)-3}" fill="var(--berry)" font-weight="700">Breakeven</text><text x="${W-r+9}" y="${Y(be)+13}" fill="var(--berry)" font-weight="700">${vz(be,1)} %</text>`;
+  s.innerHTML=o;
+}
+function quote(){
+  const g=lies('gewinner',0,1e5),v=lies('verlierer',0,1e5),G=lies('plus',.0001,1e9),L=lies('minus',.0001,1e9),c=lies('kosten',0,1e9),n=g+v;
+  if(!alle(g,v,G,L,c)||n<1){leer('q-big','q-say','q-me','q-need','q-span','q-avg');$('q-track').innerHTML='';if(n===0)$('q-say').textContent='Trag mindestens einen Trade ein.';return}
+  const p=g/n,need=(L+c)/(G+L),[lo,hi]=wilson(g,n),avg=p*G-(1-p)*L-c,B=$('q-big'),d=(p-need)*100;
+  $('q-me').textContent=f(p*100,1)+' %';$('q-need').textContent=f(need*100,1)+' %';$('q-span').textContent=`${f(lo*100)} % bis ${f(hi*100)} %`;$('q-avg').textContent=vz(avg,2);
+  if(need>=1){B.textContent='Kosten zu hoch';B.className='big';$('q-say').textContent='Bei diesen Kosten verdient selbst ein Gewinn-Trade nichts.'}
+  else if(n<30){B.textContent='Zu wenige Trades';B.className='big mid';$('q-say').textContent=`Erst ${f(n)} ${n===1?'Trade':'Trades'}. Unter 30 kann ein einziger großer Gewinn oder Verlust Deine Durchschnitte kippen.`}
+  else if(lo>need){B.textContent='Quote reicht';B.className='big good';$('q-say').textContent=`Selbst das untere Ende der Spanne, ${f(lo*100,1)} %, liegt über den nötigen ${f(need*100,1)} %.`}
+  else if(hi<need){B.textContent='Quote zu niedrig';B.className='big';$('q-say').textContent=`Selbst das obere Ende der Spanne, ${f(hi*100,1)} %, liegt unter den nötigen ${f(need*100,1)} %.`}
+  else{
+    B.textContent=Math.abs(d)<.05?'Genau null':'Kann Zufall sein';B.className='big mid';
+    const m=Math.abs(d)<.05?0:abTrades(p,need,n);
+    $('q-say').textContent=(Math.abs(d)<.05?'Deine Quote reicht gerade, um nichts zu verlieren.':`Deine Quote liegt ${f(Math.abs(d),1)} Prozentpunkte ${d>0?'über':'unter'} der nötigen. Bei ${f(n)} Trades reicht das noch nicht als Beleg.`)+(m?` Bleibt die Quote gleich, reicht es ab etwa ${f(m)} Trades.`:'');
+  }
+  if(v===0)$('q-say').textContent+=' Du hast noch keinen Verlust-Trade: Trag als Ø Verlust den Totalverlust eines Trades ein.';
+  const x=q=>Math.min(100,q*100),an=q=>q>.75?`right:${100-x(q)}%`:q<.25?`left:${x(q)}%`:`left:${x(q)}%;transform:translateX(-50%)`;
+  $('q-track').innerHTML=`<i style="left:${x(lo)}%;width:${x(hi)-x(lo)}%"></i><u class="me" style="left:${x(p)}%"></u><u style="left:${x(need)}%"></u><span class="up" style="${an(p)};color:var(--berry)">Du ${f(p*100,1)} %</span><span class="dn" style="${an(Math.min(1,need))}">nötig ${f(need*100,1)} %</span>`;
+}
+function spreads(){
+  const deb=$('art-d').checked,wort=deb?'Debit':'Credit';$('preis-l').textContent=wort+' in $';
+  if(Number.isFinite(lies('regel',.01,100)))$('regel-v').textContent=f(lies('regel',.01,100),2).replace(/,?0+$/,m=>m.startsWith(',')?'':m.replace(/0+$/,''));
+  const K=lies('konto',1,1e10),r=lies('regel',.01,100),w=lies('breite',.01,1e4),c=lies('preis',.01,1e4),o=lies('offen',0,1e6);
+  $('preis-h').textContent=(alle(c)?`${wort} je Aktie, ohne Minus: ${f(c,2)} sind ${geld(c*100,'$')} je Spread. `:'')+'Euro-Konto: Kontowert mal EUR/USD nehmen.';
+  if(alle(w,c)&&c>=w){$('preis').setAttribute('aria-invalid','true');leer('s-big','s-say','s-risk','s-win','s-need');$('s-say').textContent=`Der ${wort} muss kleiner sein als der Strike-Abstand.`;$('s-bud').innerHTML='';$('s-bt').textContent='';return}
+  if(!alle(K,r,w,c,o)){leer('s-big','s-say','s-risk','s-win','s-need');$('s-bud').innerHTML='';$('s-bt').textContent='';return}
+  const risk=(deb?c:w-c)*100,win=(deb?w-c:c)*100,bud=K*r/100,ges=Math.floor(bud/risk+1e-9),neu=Math.max(0,ges-o),B=$('s-big');
+  B.textContent=`${f(neu)} ${neu===1?'Spread':'Spreads'}`;B.className='big';
+  $('s-say').textContent=ges===0?`Schon ein einziger hat einen Totalverlust von ${geld(risk,'$')}, erlaubt sind ${geld(bud,'$')}. Nimm einen kleineren Strike-Abstand.`
+    :neu===0?`Das Budget ist voll: ${f(ges)} ${ges===1?'Spread ist':'Spreads sind'} erlaubt, ${f(o)} ${o===1?'ist':'sind'} schon offen.`
+    :`Totalverlust ${o?`zusammen mit ${o===1?'dem offenen Spread':`den ${f(o)} offenen`}`:neu===1?'bei einem Spread':`bei ${f(neu)} Spreads`}: ${geld((neu+o)*risk,'$')}, das sind ${f((neu+o)*risk/K*100,1)} % vom Konto.`;
+  $('s-bt').textContent=`Budget ${geld(bud,'$')}`;
+  $('s-risk').textContent=geld(risk,'$');$('s-win').textContent=geld(win,'$');$('s-need').textContent=f(risk/(risk+win)*100,1)+' %';
+  const teil=risk/bud*100,alt=Math.min(o,ges);
+  $('s-bud').innerHTML=ges>30?`<i class="old" style="width:${alt*teil}%"></i><i style="width:${neu*teil}%"></i>`:Array.from({length:alt+neu},(_,i)=>`<i class="${i<alt?'old':''}" style="width:calc(${teil}% - 3px)"></i>`).join('');
+}
+const start={};document.querySelectorAll('input,select').forEach(e=>start[e.id]=e.type==='radio'?e.checked:e.value);
+const alles=()=>{bond();quote();spreads()};
+$('laufzeit').addEventListener('change',()=>{$('rendite').value=REND[$('laufzeit').value];bond()});
+document.addEventListener('input',alles);document.addEventListener('change',alles);
+document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>{
+  const l=[...$(b.dataset.reset).querySelectorAll('input,select')];if(b.dataset.reset==='in-bond')l.push($('euro'),$('zinsbew'));
+  l.forEach(e=>e.type==='radio'?e.checked=start[e.id]:e.value=start[e.id]);alles()}));
+new ResizeObserver(()=>bond()).observe($('jahre').parentElement);
+alles();
+}
+</script>
+</body>
+</html>

@@ -183,7 +183,7 @@ footer p{margin-block:0}
       </dl>
     </div>
   </div>
-  <p class="note">Rechnung: 100 Aktien je Kontrakt, ohne Gebühren. Die Breakeven-Quote gilt, wenn jeder Spread entweder voll gewinnt oder voll verliert. Der Totalverlust gilt, solange beide Legs zusammenbleiben: Endet der Kurs am Verfall zwischen den Strikes, wird nur das Short Leg angedient, und der Verlust kann größer werden. Liegt derselbe Trade in zwei Konten, ist er ein Trade: Das Budget gilt für ein Konto, die Spreads aus beiden zählen zusammen. Offene Spreads zählen mit demselben Totalverlust wie der neue.</p>
+  <p class="note">Rechnung: 100 Aktien je Kontrakt, ohne Gebühren. Die Breakeven-Quote gilt, wenn jeder Spread entweder voll gewinnt oder voll verliert. Der Totalverlust gilt, solange beide Legs zusammenbleiben: Endet der Kurs am Verfall zwischen den Strikes, wird nur ein Leg ausgeübt oder angedient. Danach hast Du eine Aktienposition, und der Verlust kann größer werden. Liegt derselbe Trade in zwei Konten, ist er ein Trade: Das Budget gilt für ein Konto, die Spreads aus beiden zählen zusammen. Offene Spreads zählen mit demselben Totalverlust wie der neue.</p>
 </section>
 
 <footer><p>Invest smart, live free. Jay</p></footer>
@@ -261,7 +261,7 @@ function quote(){
   else{
     B.textContent=Math.abs(d)<.05?'Genau null':'Kann Zufall sein';B.className='big mid';
     const m=Math.abs(d)<.05?0:abTrades(p,need,n);
-    $('q-say').textContent=(Math.abs(d)<.05?'Deine Quote reicht gerade, um nichts zu verlieren.':`Deine Quote liegt ${f(Math.abs(d),1)} Prozentpunkte ${d>0?'über':'unter'} der nötigen. Bei ${f(n)} Trades reicht das noch nicht als Beleg.`)+(m?` Bleibt die Quote gleich, reicht es ab etwa ${f(m)} Trades.`:'');
+    $('q-say').textContent=(Math.abs(d)<.05?'Deine Quote reicht gerade, um nichts zu verlieren.':`Deine Quote liegt ${f(Math.abs(d),1)} Prozentpunkte ${d>0?'über':'unter'} der nötigen. Bei ${f(n)} Trades reicht das noch nicht als Beleg.`)+(m?` Bleibt die Quote gleich, ${d>0?`reicht es ab etwa ${f(m)} Trades`:`ist ab etwa ${f(m)} Trades belegt, dass sie zu niedrig ist`}.`:'');
   }
   if(v===0)$('q-say').textContent+=' Du hast noch keinen Verlust-Trade: Trag als Ø Verlust den Totalverlust eines Trades ein.';
   const x=q=>Math.min(100,q*100),an=q=>q>.75?`right:${100-x(q)}%`:q<.25?`left:${x(q)}%`:`left:${x(q)}%;transform:translateX(-50%)`;
